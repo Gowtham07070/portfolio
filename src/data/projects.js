@@ -1,5 +1,5 @@
 ﻿export const github = 'https://github.com/Gowtham07070'
-export const blog = 'https://blog.xphirobotics.com'
+export const blog = 'https://blog.xphirobotics.com/blog/act-vs-smolvla-on-so-101/'
 
 export const featured = [
   {
