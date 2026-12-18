@@ -1,0 +1,41 @@
+﻿@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+
+@theme {
+  --color-sand: #e8d4b5;
+  --font-sans: "Inter Variable", sans-serif;
+}
+
+body { background: #090909; color: #faf9f5; }
+#root { width: min(89%, 1440px); margin: auto; }
+::selection { background: #bfa984; color: black; }
+header, section { border-bottom: 1px solid #323232; }
+section:not(.hero), footer { padding-block: clamp(4rem, 7vw, 8rem); }
+nav {
+  @apply absolute inset-x-0 top-full z-10 flex-col gap-6 border-b border-white/20 bg-[#090909] py-6 text-sm text-stone-300 md:static md:flex md:flex-row md:border-0 md:py-0 lg:gap-10;
+}
+nav a:first-child, a:hover { color: var(--color-sand); }
+a { transition: color .2s, background .2s; }
+.pill { @apply flex items-center gap-3 rounded-full bg-sand px-5 py-3 text-sm font-medium text-black hover:bg-white hover:text-black; }
+.label { @apply font-mono text-xs uppercase tracking-[.14em] text-sand; }
+.copy { color: #bdbbb7; line-height: 1.6; }
+h1, h2 { font-weight: 570; letter-spacing: -.078em; line-height: .97; }
+h1 { font-size: min(11.9vw, 192px); }
+h2 { font-size: clamp(2.8rem, 6.4vw, 104px); margin-bottom: .68em; }
+h3 { @apply mb-2 text-2xl font-medium tracking-[-.045em] lg:text-3xl; }
+em { font-family: "Instrument Serif", serif; font-weight: 400; color: var(--color-sand); font-size: 1.13em; letter-spacing: -.035em; line-height: .8; }
+.orbit { position: absolute; width: 37%; right: 0; top: 50%; transform: translateY(-50%); color: var(--color-sand); }
+.split { @apply grid gap-4 border-t border-white/15 py-7 md:grid-cols-[32%_1fr] md:gap-10; }
+summary { @apply flex cursor-pointer items-center justify-between gap-4; }
+summary::-webkit-details-marker { display: none; }
+summary svg { flex-shrink: 0; }
+details[open] summary svg { transform: rotate(45deg); }
+@media (width < 48rem) {
+  h1 { font-size: 18vw; }
+  .orbit { position: static; width: min(72%, 270px); transform: none; margin: 2rem auto -1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
