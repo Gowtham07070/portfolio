@@ -1,0 +1,84 @@
+﻿.hero .orbit {
+  width:41%;
+  aspect-ratio:1;
+  container-type:inline-size;
+  isolation:isolate;
+  color:var(--color-sand);
+}
+.tech-icon {
+  position:absolute;
+  translate:-50% -50%;
+  width:max(24px,var(--size));
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  opacity:var(--tone);
+  transition:opacity .23s,scale .23s,filter .23s;
+}
+.tech-icon:nth-of-type(n+9):nth-of-type(-n+21) {color:#faf9f5}
+.tech-icon:nth-of-type(n+22):nth-of-type(-n+42) {color:#d4c4aa}
+.tech-icon svg {width:var(--size);height:var(--size)}
+.tech-icon span {
+  position:absolute;
+  top:calc(100% + 6px);
+  white-space:nowrap;
+  font:500 12px/1.4 monospace;
+  color:var(--color-sand);
+  background:#090909;
+  padding:2px 5px;
+  pointer-events:none;
+  opacity:0;
+}
+.tech-icon:is(:hover,:focus-visible,[aria-pressed=true]) {
+  z-index:2;
+  opacity:1;
+  scale:1.18;
+}
+.tech-icon:is(:hover,:focus-visible,[aria-pressed=true]) svg {
+  filter:drop-shadow(0 0 9px #e8d4b599);
+  animation-play-state:paused;
+}
+.tech-icon:is(:hover,:focus-visible,[aria-pressed=true]) span {opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  .hero .orbit {animation:fill-window 2.25s step-end}
+  @keyframes fill-window {
+    from {clip-path:inset(-3% -12% -10%)}
+    to {clip-path:none}
+  }
+  /* Independent axes let the logos fan out as the stream slows. */
+  .tech-icon {
+    animation-name:pour, current;
+    animation-duration:var(--fall);
+    animation-delay:var(--release);
+    animation-fill-mode:backwards;
+  }
+  @keyframes pour {
+    0% {
+      transform:translateY(var(--height)) rotate(var(--tilt)) scale(.65);
+      animation-timing-function:cubic-bezier(.4,.05,.46,1);
+    }
+    58% {
+      transform:translateY(var(--wave)) rotate(calc(var(--tilt) * -.3));
+      animation-timing-function:ease-in-out;
+    }
+    80% {
+      transform:translateY(calc(var(--wave) * -.42)) rotate(calc(var(--tilt) * .08));
+      animation-timing-function:ease-in-out;
+    }
+    100% {transform:none}
+  }
+  @keyframes current {
+    0% {translate:calc(-50% + var(--inlet)) -50%;animation-timing-function:cubic-bezier(.3,0,.72,.2)}
+    29% {translate:calc(-50% + var(--bend)) -50%;animation-timing-function:cubic-bezier(.25,.5,.48,1)}
+    69% {translate:calc(-50% + var(--eddy)) -50%;animation-timing-function:ease-in-out}
+    100% {translate:-50% -50%}
+  }
+  .tech-icon svg {animation:float-logo 5s var(--delay) ease-in-out infinite alternate}
+  @keyframes float-logo {from {translate:0 -2px} to {translate:0 3px}}
+}
+@media(max-width:767px) {
+  .hero .orbit {position:relative;inset:auto;width:100%;max-width:420px;margin:2.5rem auto 0}
+}
+
+
